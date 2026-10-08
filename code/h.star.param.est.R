@@ -135,7 +135,7 @@ lB_function = function(beta){
 
 d2mu_deta2 = function(eta){
   
-  num = (exp( eta ) - 1) * exp( eta )
+  num = -(exp( eta ) - 1) * exp( eta )
   den = ( exp(eta) + 1 )^3
   
   return( num / den)
@@ -177,7 +177,7 @@ s_function = function(u, zi, beta){
   v3 = df_dmu(u, mu(eta(zi, beta)) )
   v4 = d2mu_deta2( eta(zi, beta) )
   
-  return( v1 * v2 - v3 * v4 )
+  return( v1 * v2 + v3 * v4 )
   
 }
 
